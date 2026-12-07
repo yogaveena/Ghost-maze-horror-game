@@ -37,3 +37,15 @@ Created as a 2D game development project.
 Explore the visuals of Ghost Maze Horror!
 Main Menu
 ![Game Main Menu](./Screenshot 2026-12-07 225956.png)
+## 🛠️ Project Technologies
+
+![HTML](https://img.shields.io/badge/HTML5-orange)
+![CSS](https://img.shields.io/badge/CSS3-blue)
+![JavaScript](https://img.shields.io/badge/JavaScript-yellow)
+
+## 🌟 Future Improvements
+
+- More challenging maze levels
+- Enhanced ghost behaviour
+- Improved sound effects
+- Better mobile experience
