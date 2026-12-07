@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GHOST MAZE — 7 Levels, 30 Phases</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Main Game Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Atmospheric Vignette & Damage/Pulse Overlay -->
+    <div id="screen-fx" aria-hidden="true">
+      <div id="vision-pulse-ring"></div>
+      <div id="damage-flash"></div>
+      <div id="danger-vignette"></div>
+    </div>
+
+    <!-- HUD (Visible during PLAYING) -->
+    <header id="hud" class="hidden" aria-label="Game HUD">
+      <div class="hud-left">
+        <div class="hud-badge">
+          <span class="hud-label">LEVEL <strong id="hud-level">1</strong>/7</span>
+          <span class="hud-sep">•</span>
+          <span class="hud-label">PHASE <strong id="hud-phase">1</strong>/30</span>
+        </div>
+        <div class="hud-phase-name" id="hud-phase-name">The Awakening</div>
+        <div class="hud-health-wrap">
+          <span class="hud-mini-label">HP</span>
+          <div class="health-bar-track">
+            <div id="hud-health-bar" class="health-bar-fill"></div>
+          </div>
+          <span id="hud-health-text" class="hud-mini-val">100/100</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="timer-box" id="hud-timer-box">
+          <span class="hud-mini-label">TIME</span>
+          <span id="hud-timer" class="timer-val">01:30</span>
+        </div>
+        <div class="score-box">
+          <span class="hud-mini-label">SCORE</span>
+          <span id="hud-score" class="score-val">0</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="vision-hud">
+          <div class="vision-bars">
+            <div class="hud-mini-row">
+              <span class="hud-mini-label">VISION ENERGY</span>
+              <span id="hud-energy-text" class="hud-mini-val">100%</span>
+            </div>
+            <div class="energy-bar-track">
+              <div id="hud-energy-bar" class="energy-bar-fill"></div>
+            </div>
+            <div class="hud-mini-row">
+              <span class="hud-mini-label">COOLDOWN</span>
+              <span id="hud-cooldown-text" class="hud-mini-val ready">READY</span>
+            </div>
+          </div>
+          <button id="btn-vision-hud" class="vision-btn" title="Activate Ghost Vision (Space)">
+            <span class="vision-btn-icon">◈</span>
+            <span class="vision-btn-text">VISION<small>[SPACE]</small></span>
+          </button>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-mute-hud" class="icon-btn" title="Toggle Audio">🔊</button>
+          <button id="btn-pause-hud" class="icon-btn" title="Pause Game (Esc / P)">⏸</button>
+        </div>
+      </div>
+
+      <!-- Objective Checklist & Collectibles Strip -->
+      <aside id="hud-objectives" aria-label="Objectives">
+        <div class="obj-header">OBJECTIVES</div>
+        <ul id="hud-obj-list"></ul>
+        <div class="hud-inventory">
+          <span title="Keys / Cards">🗝 <strong id="hud-keys">0</strong></span>
+          <span title="Artifacts / Relics">❖ <strong id="hud-artifacts">0</strong></span>
+          <span title="Coins">◉ <strong id="hud-coins">0</strong></span>
+        </div>
+      </aside>
+    </header>
+
+    <!-- Toast / Guidance Banner -->
+    <div id="hud-toast" class="hidden" role="status"></div>
+
+    <!-- Mobile / Touch On-Screen Controls -->
+    <div id="mobile-controls" class="hidden" aria-label="Touch Controls">
+      <div class="dpad">
+        <button class="dpad-btn up" data-dir="up" aria-label="Move Up">▲</button>
+        <button class="dpad-btn left" data-dir="left" aria-label="Move Left">◀</button>
+        <button class="dpad-btn center" aria-hidden="true"></button>
+        <button class="dpad-btn right" data-dir="right" aria-label="Move Right">▶</button>
+        <button class="dpad-btn down" data-dir="down" aria-label="Move Down">▼</button>
+      </div>
+      <button id="btn-vision-mobile" class="mobile-vision-btn">
+        <span>◈</span>
+        <small>GHOST VISION</small>
+      </button>
+    </div>
+
+    <!-- MAIN MENU -->
+    <section id="screen-main-menu" class="overlay-screen">
+      <div class="menu-panel hero-panel">
+        <div class="logo-eyebrow">7 LEVELS • 30 PHASES • TEMPORARY VISIBILITY</div>
+        <h1 class="game-logo">GHOST <span>MAZE</span></h1>
+        <p class="logo-tagline">Darkness hides the walls. Ghost Vision reveals the truth—for only a few seconds.</p>
+
+        <div class="menu-buttons">
+          <button id="btn-play" class="btn primary">Play Game</button>
+          <button id="btn-continue" class="btn secondary hidden">Continue (<span id="continue-label">Phase 1</span>)</button>
+          <button id="btn-level-select" class="btn">Level Selection</button>
+          <button id="btn-how-to-play" class="btn">How to Play</button>
+          <button id="btn-settings-menu" class="btn">Settings</button>
+        </div>
+
+        <div class="menu-footer-stats">
+          <span>Best Total Score: <strong id="menu-best-score">0</strong></span>
+          <span>•</span>
+          <span>Phases Cleared: <strong id="menu-phases-cleared">0</strong>/30</span>
+          <span>•</span>
+          <span>Stars: <strong id="menu-total-stars">0</strong>/90 ★</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL SELECTION -->
+    <section id="screen-level-select" class="overlay-screen hidden">
+      <div class="menu-panel wide-panel">
+        <div class="panel-header">
+          <h2>LEVEL SELECTION</h2>
+          <button id="btn-back-from-levels" class="btn small">← Back</button>
+        </div>
+        <div id="level-tabs" class="level-tabs"></div>
+        <div id="level-info-bar" class="level-info-bar"></div>
+        <div id="phases-grid" class="phases-grid"></div>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY -->
+    <section id="screen-how-to-play" class="overlay-screen hidden">
+      <div class="menu-panel wide-panel">
+        <div class="panel-header">
+          <h2>HOW TO PLAY</h2>
+          <button id="btn-back-from-help" class="btn small">← Back</button>
+        </div>
+        <div class="help-grid">
+          <div class="help-card">
+            <h3>◈ Ghost Vision</h3>
+            <p>The maze is shrouded in near-total darkness. Press <strong>SPACE</strong> or click <strong>VISION</strong> to emit a blue-white pulse that reveals walls, ghosts, traps, and items briefly before fading away.</p>
+          </div>
+          <div class="help-card">
+            <h3>✦ Controls</h3>
+            <p>Move with <strong>WASD</strong> or <strong>Arrow Keys</strong> (or the on-screen D-Pad on mobile/touch). Press <strong>P</strong> or <strong>ESC</strong> to pause.</p>
+          </div>
+          <div class="help-card">
+            <h3>🗝 Objectives & Collectibles</h3>
+            <p>Collect <strong>Keys / Cards</strong> to unlock doors, <strong>Relics / Seals / Generators</strong> to open exits, <strong>Energy Crystals</strong> to refill Ghost Vision, <strong>Potions</strong> to heal, and <strong>Artifacts & Coins</strong> for high scores.</p>
+          </div>
+          <div class="help-card">
+            <h3>👁 Ghosts & Hazards</h3>
+            <p>Avoid <strong>Wandering Spirits</strong>, aggressive <strong>Watchers</strong>, <strong>Shadow Traps</strong>, and <strong>Shifting Walls</strong>. Use <strong>Safe Zones</strong> when available and outlast the <strong>Ghost King</strong> in Level 7.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="screen-settings" class="overlay-screen hidden">
+      <div class="menu-panel">
+        <div class="panel-header">
+          <h2>SETTINGS</h2>
+          <button id="btn-back-from-settings" class="btn small">← Back</button>
+        </div>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span>Mute All Audio</span>
+            <input type="checkbox" id="opt-mute" />
+          </label>
+          <label class="setting-row">
+            <span>Master Volume</span>
+            <input type="range" id="opt-master-vol" min="0" max="100" value="75" />
+          </label>
+          <label class="setting-row">
+            <span>Ambience Volume</span>
+            <input type="range" id="opt-music-vol" min="0" max="100" value="55" />
+          </label>
+          <label class="setting-row">
+            <span>SFX Volume</span>
+            <input type="range" id="opt-sfx-vol" min="0" max="100" value="85" />
+          </label>
+          <label class="setting-row">
+            <span>Show On-Screen Touch Controls</span>
+            <input type="checkbox" id="opt-touch-controls" />
+          </label>
+          <div class="setting-row danger-row">
+            <span>Reset Saved Progress</span>
+            <button id="btn-reset-save" class="btn danger small">Reset Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE INTRODUCTION -->
+    <section id="screen-phase-intro" class="overlay-screen hidden">
+      <div class="menu-panel intro-panel">
+        <div class="intro-level-tag" id="intro-level-tag">LEVEL 1 — THE FORGOTTEN MAZE</div>
+        <h2 id="intro-phase-title">Phase 1: The Awakening</h2>
+        <div class="intro-env" id="intro-env">Environment: Abandoned underground maze</div>
+        <p class="intro-desc" id="intro-desc"></p>
+        <div class="intro-meta-grid">
+          <div class="meta-pill"><span>Vision</span><strong id="intro-vision">3.2s</strong></div>
+          <div class="meta-pill"><span>Cooldown</span><strong id="intro-cooldown">4.5s</strong></div>
+          <div class="meta-pill"><span>Time Limit</span><strong id="intro-time">90s</strong></div>
+          <div class="meta-pill"><span>Threats</span><strong id="intro-threats">None</strong></div>
+        </div>
+        <div class="menu-buttons row">
+          <button id="btn-start-phase" class="btn primary">Enter Maze</button>
+          <button id="btn-intro-back" class="btn">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSE MENU -->
+    <section id="screen-pause" class="overlay-screen hidden">
+      <div class="menu-panel">
+        <h2>PAUSED</h2>
+        <p class="sub-text" id="pause-phase-label">Level 1 • Phase 1</p>
+        <div class="menu-buttons">
+          <button id="btn-resume" class="btn primary">Resume</button>
+          <button id="btn-restart-pause" class="btn">Restart Phase</button>
+          <button id="btn-settings-pause" class="btn">Settings</button>
+          <button id="btn-menu-pause" class="btn danger">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="screen-game-over" class="overlay-screen hidden">
+      <div class="menu-panel danger-panel">
+        <div class="skull-glyph">☠</div>
+        <h2 id="gameover-title">YOU HAVE BEEN CAUGHT</h2>
+        <p class="sub-text" id="gameover-reason">The darkness claimed you.</p>
+        <div class="stat-summary">
+          <div><span>Phase Score</span><strong id="gameover-score">0</strong></div>
+          <div><span>Total Campaign Score</span><strong id="gameover-total-score">0</strong></div>
+        </div>
+        <div class="menu-buttons row">
+          <button id="btn-retry" class="btn primary">Restart Phase</button>
+          <button id="btn-gameover-menu" class="btn">Return to Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE COMPLETED -->
+    <section id="screen-phase-complete" class="overlay-screen hidden">
+      <div class="menu-panel victory-panel">
+        <div class="stars-display" id="complete-stars">★★★</div>
+        <h2>PHASE COMPLETED</h2>
+        <p class="sub-text" id="complete-phase-name">Phase 1: The Awakening</p>
+        <div class="breakdown-list" id="complete-breakdown"></div>
+        <div class="menu-buttons row">
+          <button id="btn-next-phase" class="btn primary">Continue →</button>
+          <button id="btn-replay-phase" class="btn">Replay</button>
+          <button id="btn-complete-menu" class="btn">Level Select</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL VICTORY (After Phase 30) -->
+    <section id="screen-final-victory" class="overlay-screen hidden">
+      <div class="menu-panel final-panel">
+        <div class="logo-eyebrow">ALL 7 LEVELS • 30 PHASES CONQUERED</div>
+        <h1 class="final-title">YOU ESCAPED THE GHOST MAZE</h1>
+        <p class="logo-tagline">You outwitted the Ghost King, survived the deepest nightmare, and stepped back into the light.</p>
+        <div class="final-stats-grid">
+          <div class="final-stat"><span>Total Score</span><strong id="final-total-score">0</strong></div>
+          <div class="final-stat"><span>Total Time</span><strong id="final-total-time">00:00</strong></div>
+          <div class="final-stat"><span>Artifacts Collected</span><strong id="final-artifacts">0</strong></div>
+          <div class="final-stat"><span>Stars Earned</span><strong id="final-stars">0 / 90 ★</strong></div>
+        </div>
+        <div class="achievement-box" id="final-achievement">
+          <span>OVERALL ACHIEVEMENT</span>
+          <strong id="final-rank">MASTER OF THE PHANTOM LABYRINTH</strong>
+        </div>
+        <div class="menu-buttons row">
+          <button id="btn-final-levels" class="btn primary">Replay Any Phase</button>
+          <button id="btn-final-menu" class="btn">Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Game Modules -->
+  <script src="audio.js"></script>
+  <script src="collision.js"></script>
+  <script src="maze.js"></script>
+  <script src="vision.js"></script>
+  <script src="player.js"></script>
+  <script src="ghost.js"></script>
+  <script src="levels.js"></script>
+  <script src="ui.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
