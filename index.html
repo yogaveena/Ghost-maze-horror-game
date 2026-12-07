@@ -182,28 +182,75 @@
 
     <!-- HOW TO PLAY -->
     <section id="screen-how-to-play" class="overlay-screen hidden">
-      <div class="menu-panel wide-panel">
-        <div class="panel-header">
-          <h2>HOW TO PLAY</h2>
-          <button id="btn-back-from-help" class="btn small">← Back</button>
+      <div class="menu-panel wide-panel help-panel">
+        <div class="panel-header help-header">
+          <div>
+            <div class="help-eyebrow">SURVIVAL FIELD MANUAL • 7 LEVELS • 30 PHASES</div>
+            <h2>HOW TO PLAY</h2>
+          </div>
+          <button id="btn-back-from-help" class="btn small help-back-btn">← Back to Menu</button>
         </div>
-        <div class="help-grid">
-          <div class="help-card">
+
+        <!-- Primary Controls Visual Showcase -->
+        <div class="controls-showcase">
+          <div class="control-visual-card">
+            <div class="keycap-clusters" aria-hidden="true">
+              <div class="key-cluster">
+                <span class="k-spacer"></span><kbd class="k-cap">W</kbd><span class="k-spacer"></span>
+                <kbd class="k-cap">A</kbd><kbd class="k-cap">S</kbd><kbd class="k-cap">D</kbd>
+              </div>
+              <span class="cluster-or">OR</span>
+              <div class="key-cluster">
+                <span class="k-spacer"></span><kbd class="k-cap">↑</kbd><span class="k-spacer"></span>
+                <kbd class="k-cap">←</kbd><kbd class="k-cap">↓</kbd><kbd class="k-cap">→</kbd>
+              </div>
+            </div>
+            <h3>Movement</h3>
+            <p>Navigate dark corridors smoothly using <strong>WASD</strong> or the <strong>Arrow Keys</strong> (or enable the on-screen D-Pad in Settings for touch).</p>
+          </div>
+
+          <div class="control-visual-card vision-card">
+            <div class="vision-demo" aria-hidden="true">
+              <div class="vision-demo-ring"></div>
+              <kbd class="k-cap k-space">SPACE</kbd>
+            </div>
             <h3>◈ Ghost Vision</h3>
-            <p>The maze is shrouded in near-total darkness. Press <strong>SPACE</strong> or click <strong>VISION</strong> to emit a blue-white pulse that reveals walls, ghosts, traps, and items briefly before fading away.</p>
+            <p>Press <strong>SPACE</strong> (or click <strong>VISION</strong>) to emit a blue-white pulse that reveals nearby walls, ghosts, traps, and items before fading back into darkness.</p>
           </div>
-          <div class="help-card">
-            <h3>✦ Controls</h3>
-            <p>Move with <strong>WASD</strong> or <strong>Arrow Keys</strong> (or the on-screen D-Pad on mobile/touch). Press <strong>P</strong> or <strong>ESC</strong> to pause.</p>
+
+          <div class="control-visual-card pause-card">
+            <div class="pause-demo" aria-hidden="true">
+              <kbd class="k-cap k-big">P</kbd>
+              <span class="cluster-or">/</span>
+              <kbd class="k-cap k-med">ESC</kbd>
+            </div>
+            <h3>⏸ Pause Game</h3>
+            <p>Press <strong>P</strong> (or <strong>ESC</strong>) anytime to freeze the timer, restart the current phase, adjust volume/touch settings, or return to the Main Menu.</p>
           </div>
-          <div class="help-card">
-            <h3>🗝 Objectives & Collectibles</h3>
-            <p>Collect <strong>Keys / Cards</strong> to unlock doors, <strong>Relics / Seals / Generators</strong> to open exits, <strong>Energy Crystals</strong> to refill Ghost Vision, <strong>Potions</strong> to heal, and <strong>Artifacts & Coins</strong> for high scores.</p>
+        </div>
+
+        <!-- Visual Field Guide -->
+        <div class="help-grid">
+          <div class="help-card guide-objectives">
+            <h3><span class="badge-icon amber">🗝</span> Objectives &amp; Exits</h3>
+            <p>Collect all required <strong>Keys / Access Cards</strong>, <strong>Relics</strong>, <strong>Seals</strong>, or <strong>Generators</strong> to unlock the <strong>Exit Portal</strong>. Watch out for crimson <strong>Fake Exits</strong> in later levels!</p>
           </div>
-          <div class="help-card">
-            <h3>👁 Ghosts & Hazards</h3>
-            <p>Avoid <strong>Wandering Spirits</strong>, aggressive <strong>Watchers</strong>, <strong>Shadow Traps</strong>, and <strong>Shifting Walls</strong>. Use <strong>Safe Zones</strong> when available and outlast the <strong>Ghost King</strong> in Level 7.</p>
+          <div class="help-card guide-items">
+            <h3><span class="badge-icon cyan">◆</span> Energy &amp; Survival Items</h3>
+            <p>Grab cyan <strong>Energy Crystals</strong> (+40% Ghost Vision energy), red <strong>Potions</strong> (+35 HP), and hidden <strong>Artifacts &amp; Coins</strong> to maximize your 3-star score.</p>
           </div>
+          <div class="help-card guide-ghosts">
+            <h3><span class="badge-icon crimson">👁</span> Ghosts &amp; Boss Pursuit</h3>
+            <p>Listen for your heartbeat when spirits draw near. Evade <strong>Wandering Spirits</strong>, aggressive <strong>Watchers</strong>, fast <strong>Wraiths</strong>, and trigger <strong>Soul Switches</strong> to weaken the <strong>Ghost King</strong>.</p>
+          </div>
+          <div class="help-card guide-hazards">
+            <h3><span class="badge-icon violet">⚠</span> Maze Hazards &amp; Safe Zones</h3>
+            <p>Time your dashes past <strong>Shadow Traps</strong>, <strong>Timed Gates</strong>, <strong>Shifting Walls</strong>, and <strong>Vanishing Bridges</strong>. Step into glowing blue <strong>Safe Zones</strong> to break ghost pursuit.</p>
+          </div>
+        </div>
+
+        <div class="help-footer-tip">
+          <span>💡 <strong>Survival Tip:</strong> Ghost Vision costs energy and has a cooldown—memorize intersections during each pulse and conserve energy for chases!</span>
         </div>
       </div>
     </section>
