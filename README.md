@@ -33,3 +33,7 @@ P / ESC| Pause
 👩‍💻 Developer
 
 Created as a 2D game development project.
+📸 Game Preview
+Explore the visuals of Ghost Maze Horror!
+Main Menu
+![Game Main Menu](./Screenshot 2026-12-07 225956.png)
