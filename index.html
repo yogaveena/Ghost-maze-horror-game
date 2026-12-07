@@ -107,24 +107,62 @@
     <!-- MAIN MENU -->
     <section id="screen-main-menu" class="overlay-screen">
       <div class="menu-panel hero-panel">
+        <div class="hero-crest" aria-hidden="true">
+          <div class="crest-ring"></div>
+          <div class="crest-ghost">
+            <span class="crest-eyes"><i></i><i></i></span>
+          </div>
+        </div>
+
         <div class="logo-eyebrow">7 LEVELS • 30 PHASES • TEMPORARY VISIBILITY</div>
         <h1 class="game-logo">GHOST <span>MAZE</span></h1>
-        <p class="logo-tagline">Darkness hides the walls. Ghost Vision reveals the truth—for only a few seconds.</p>
+        <p class="logo-tagline">Trapped in pitch-black corridors. Pulse <strong>Ghost Vision</strong> to reveal the maze, dodge lurking spirits, and escape before time runs out.</p>
 
-        <div class="menu-buttons">
-          <button id="btn-play" class="btn primary">Play Game</button>
-          <button id="btn-continue" class="btn secondary hidden">Continue (<span id="continue-label">Phase 1</span>)</button>
-          <button id="btn-level-select" class="btn">Level Selection</button>
-          <button id="btn-how-to-play" class="btn">How to Play</button>
-          <button id="btn-settings-menu" class="btn">Settings</button>
+        <div class="quick-tips-strip" aria-label="Quick Controls">
+          <span class="tip-pill"><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</span>
+          <span class="tip-pill"><kbd>SPACE</kbd> Ghost Vision</span>
+          <span class="tip-pill"><kbd>P</kbd> Pause</span>
+        </div>
+
+        <div class="menu-buttons hero-actions">
+          <button id="btn-play" class="btn primary hero-play-btn">
+            <span class="btn-icon">▶</span>
+            <span class="btn-label">Play</span>
+          </button>
+          <button id="btn-continue" class="btn secondary hero-continue-btn hidden">
+            <span class="btn-icon">↻</span>
+            <span class="btn-label">Continue (<span id="continue-label">Phase 1</span>)</span>
+          </button>
+
+          <div class="hero-secondary-grid">
+            <button id="btn-how-to-play" class="btn hero-sec-btn">
+              <span class="sec-icon">◈</span>
+              <span>How to Play</span>
+            </button>
+            <button id="btn-level-select" class="btn hero-sec-btn">
+              <span class="sec-icon">⊞</span>
+              <span>Level Select</span>
+            </button>
+            <button id="btn-settings-menu" class="btn hero-sec-btn">
+              <span class="sec-icon">⚙</span>
+              <span>Settings</span>
+            </button>
+          </div>
         </div>
 
         <div class="menu-footer-stats">
-          <span>Best Total Score: <strong id="menu-best-score">0</strong></span>
-          <span>•</span>
-          <span>Phases Cleared: <strong id="menu-phases-cleared">0</strong>/30</span>
-          <span>•</span>
-          <span>Stars: <strong id="menu-total-stars">0</strong>/90 ★</span>
+          <div class="menu-stat-card">
+            <span class="stat-label">Best Score</span>
+            <strong id="menu-best-score">0</strong>
+          </div>
+          <div class="menu-stat-card">
+            <span class="stat-label">Phases Cleared</span>
+            <span><strong id="menu-phases-cleared">0</strong>/30</span>
+          </div>
+          <div class="menu-stat-card">
+            <span class="stat-label">Stars Earned</span>
+            <span><strong id="menu-total-stars">0</strong>/90 ★</span>
+          </div>
         </div>
       </div>
     </section>

@@ -661,27 +661,77 @@
     }
 
     renderMenuBackdrop(ctx, w, h, timeSec) {
-      const grad = ctx.createRadialGradient(w / 2, h / 2, 40, w / 2, h / 2, Math.max(w, h) * 0.7);
-      grad.addColorStop(0, '#17102a');
-      grad.addColorStop(1, '#040509');
+      const grad = ctx.createRadialGradient(w / 2, h / 2, 40, w / 2, h / 2, Math.max(w, h) * 0.75);
+      grad.addColorStop(0, '#1a1030');
+      grad.addColorStop(0.55, '#0b0b16');
+      grad.addColorStop(1, '#030408');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Floating spectral orbs in background
       ctx.save();
-      for (let i = 0; i < 6; i++) {
-        const ox = w * (0.15 + 0.14 * i) + Math.sin(timeSec * 0.6 + i) * 35;
-        const oy = h * 0.5 + Math.cos(timeSec * 0.8 + i * 1.4) * 90;
-        const orb = ctx.createRadialGradient(ox, oy, 2, ox, oy, 55);
-        orb.addColorStop(0, 'rgba(110, 231, 255, 0.14)');
-        orb.addColorStop(1, 'rgba(110, 231, 255, 0)');
-        ctx.fillStyle = orb;
+
+      // Subtle animated maze grid revealed by sweeping Ghost Vision pulse
+      const cell = 54;
+      const pulsePhase = (timeSec * 0.28) % 1;
+      const pulseRadius = Math.max(w, h) * 0.65 * pulsePhase;
+      const cx = w / 2;
+      const cy = h / 2;
+      const cols = Math.ceil(w / cell) + 1;
+      const rows = Math.ceil(h / cell) + 1;
+
+      ctx.lineWidth = 1.2;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const px = c * cell;
+          const py = r * cell;
+          const dist = Math.hypot(px - cx, py - cy);
+          const ringDelta = Math.abs(dist - pulseRadius);
+          const reveal = Math.max(0.03, Math.max(0, 1 - ringDelta / 120) * 0.24 * (1 - pulsePhase * 0.6));
+          if (((c * 7 + r * 13) % 5) === 0 || ((c + r) % 4) === 0) {
+            ctx.strokeStyle = `rgba(110, 231, 255, ${reveal.toFixed(3)})`;
+            ctx.strokeRect(px + 2, py + 2, cell - 4, cell - 4);
+          }
+        }
+      }
+
+      // Expanding Ghost Vision sonar ring
+      ctx.strokeStyle = `rgba(110, 231, 255, ${((1 - pulsePhase) * 0.22).toFixed(3)})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, pulseRadius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Drifting translucent ghosts with glowing red eyes
+      for (let i = 0; i < 3; i++) {
+        const gx = w * (0.16 + i * 0.34) + Math.sin(timeSec * 0.55 + i * 2.1) * 55;
+        const gy = h * (0.28 + (i % 2) * 0.44) + Math.cos(timeSec * 0.75 + i * 1.7) * 32;
+        const gr = 18 + i * 2;
+
+        const gAura = ctx.createRadialGradient(gx, gy, 2, gx, gy, gr * 2.4);
+        gAura.addColorStop(0, 'rgba(168, 85, 247, 0.16)');
+        gAura.addColorStop(1, 'rgba(168, 85, 247, 0)');
+        ctx.fillStyle = gAura;
         ctx.beginPath();
-        ctx.arc(ox, oy, 55, 0, Math.PI * 2);
+        ctx.arc(gx, gy, gr * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.16)';
+        ctx.beginPath();
+        ctx.arc(gx, gy - gr * 0.15, gr * 0.75, Math.PI, 0, false);
+        ctx.lineTo(gx + gr * 0.75, gy + gr * 0.7);
+        ctx.lineTo(gx - gr * 0.75, gy + gr * 0.7);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.72)';
+        ctx.beginPath();
+        ctx.arc(gx - 5, gy - 3, 2.2, 0, Math.PI * 2);
+        ctx.arc(gx + 5, gy - 3, 2.2, 0, Math.PI * 2);
         ctx.fill();
       }
+
       for (const p of this.fogParticles) {
-        ctx.fillStyle = `rgba(148, 163, 184, ${p.a * 0.5})`;
+        ctx.fillStyle = `rgba(148, 163, 184, ${p.a * 0.55})`;
         ctx.beginPath();
         ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
         ctx.fill();
