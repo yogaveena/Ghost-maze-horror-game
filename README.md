@@ -49,3 +49,18 @@ Main Menu
 - Enhanced ghost behaviour
 - Improved sound effects
 - Better mobile experience
+## 🗺️ Project Roadmap
+
+### Completed
+- [x] 2D Horror Maze Game
+- [x] Animated Main Menu
+- [x] How to Play Instructions
+- [x] Ghost Vision Feature
+- [x] Project Documentation
+
+### Upcoming Improvements
+- [ ] Enhanced Maze Design
+- [ ] Improved Ghost AI
+- [ ] Background Horror Music
+- [ ] Additional Maze Levels
+- [ ] Improved Mobile Controls
