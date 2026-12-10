@@ -64,3 +64,12 @@ Main Menu
 - [ ] Background Horror Music
 - [ ] Additional Maze Levels
 - [ ] Improved Mobile Controls
+## 🎮 Game Features
+
+- Interactive 2D maze exploration
+- Horror-themed atmosphere
+- Ghost Vision mechanic
+- Player movement using keyboard controls
+- Pause and resume gameplay
+- Multiple game screens
+- Survival-based gameplay
