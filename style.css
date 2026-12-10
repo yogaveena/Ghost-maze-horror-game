@@ -1316,3 +1316,40 @@ html, body {
   .controls-showcase { grid-template-columns: 1fr; }
   .help-grid { grid-template-columns: 1fr; }
 }
+/* Extra small-screen improvements */
+@media (max-width: 480px) {
+    #hud {
+        padding: 6px;
+        gap: 6px;
+    }
+
+    .hud-left {
+        min-width: 0;
+    }
+
+    .hud-center {
+        gap: 8px;
+    }
+
+    .hud-objectives {
+        max-width: 175px;
+        font-size: 10px;
+    }
+
+    .vision-bars {
+        width: 80px;
+    }
+
+    .hero-panel {
+        padding: 20px 14px;
+    }
+
+    .game-logo {
+        font-size: clamp(28px, 9vw, 36px);
+    }
+
+    .controls-showcase,
+    .help-grid {
+        grid-template-columns: 1fr;
+    }
+}
