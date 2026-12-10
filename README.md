@@ -73,3 +73,15 @@ Main Menu
 - Pause and resume gameplay
 - Multiple game screens
 - Survival-based gameplay
+## 🕹️ Controls Guide
+
+| Key | Action |
+|---|---|
+| W / ↑ | Move Up |
+| S / ↓ | Move Down |
+| A / ← | Move Left |
+| D / → | Move Right |
+| SPACE | Activate Ghost Vision |
+| P | Pause Game |
+
+Explore the maze carefully and use Ghost Vision to navigate!
