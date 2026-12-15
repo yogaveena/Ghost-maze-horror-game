@@ -111,3 +111,13 @@ Explore the maze carefully and use Ghost Vision to navigate!
 - Encourages strategic navigation.
 - Creates a unique exploration experience.
 - Enhances the mysterious atmosphere of the game.
+
+🎮 Game Controls
+
+- WASD keys for player movement.
+- Arrow keys for navigation.
+- SPACE key for Ghost Vision.
+- P key to pause the game.
+- Touch controls for supported mobile devices.
+
+Enjoy exploring the mysterious maze!
