@@ -148,3 +148,13 @@ Enjoy exploring the mysterious maze!
 - Canvas rendering for game visuals.
 - Modular JavaScript files for game components.
 - GitHub Pages for project hosting.
+
+✨ Game Features Overview
+
+- Interactive horror maze gameplay.
+- Ghost Vision special ability.
+- Multiple movement controls.
+- Pause and resume functionality.
+- Atmospheric visual effects.
+- Player progression and scoring system.
+- Keyboard and mobile-friendly controls.
