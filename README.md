@@ -189,3 +189,17 @@ Technologies
 Thank you for exploring Ghost Maze!
 
 Enter the maze, embrace the mystery, and find your way out. 👻
+
+💜 Acknowledgements
+
+Special thanks to everyone who supported and inspired the development of Ghost Maze.
+
+This project represents creativity, continuous learning, problem-solving, and passion for game development.
+
+Project: Ghost Maze – Horror Game
+
+Developer: Yogaveena
+
+Built With: HTML, CSS and JavaScript
+
+Every maze has a mystery. Every mystery has an ending. Will you find yours? 👻
