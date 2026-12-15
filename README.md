@@ -103,3 +103,11 @@ Explore the maze carefully and use Ghost Vision to navigate!
 - Avoid obstacles during exploration.
 - Improve navigation skills through gameplay.
 - Experience progressive maze challenges.
+
+👁️ Ghost Vision System
+
+- Special ghost vision gameplay mechanic.
+- Adds an extra layer to maze exploration.
+- Encourages strategic navigation.
+- Creates a unique exploration experience.
+- Enhances the mysterious atmosphere of the game.
