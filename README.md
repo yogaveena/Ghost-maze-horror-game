@@ -139,3 +139,12 @@ Enjoy exploring the mysterious maze!
 - Unique maze layouts.
 - Designed to encourage strategic thinking.
 - An engaging experience across different stages.
+
+⚙️ Technical Architecture
+
+- HTML for game structure.
+- CSS for visual styling and layout.
+- JavaScript for gameplay logic.
+- Canvas rendering for game visuals.
+- Modular JavaScript files for game components.
+- GitHub Pages for project hosting.
