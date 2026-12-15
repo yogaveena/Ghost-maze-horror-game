@@ -130,3 +130,12 @@ Enjoy exploring the mysterious maze!
 - Overcome environmental challenges.
 - Complete levels and progress through the adventure.
 - Achieve the best possible gameplay score.
+
+🏰 Level Design
+
+- Carefully structured maze environments.
+- Different exploration challenges.
+- Progressive gameplay difficulty.
+- Unique maze layouts.
+- Designed to encourage strategic thinking.
+- An engaging experience across different stages.
