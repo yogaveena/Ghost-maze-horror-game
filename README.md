@@ -85,3 +85,12 @@ Main Menu
 | P | Pause Game |
 
 Explore the maze carefully and use Ghost Vision to navigate!
+
+👻 Horror Atmosphere
+
+- Dark and mysterious maze environments.
+- Ghost-themed visual elements.
+- Atmospheric lighting effects.
+- Suspenseful exploration experience.
+- Immersive horror-inspired visual design.
+- Interactive maze exploration.
