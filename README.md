@@ -121,3 +121,12 @@ Explore the maze carefully and use Ghost Vision to navigate!
 - Touch controls for supported mobile devices.
 
 Enjoy exploring the mysterious maze!
+
+🎯 Game Objectives
+
+- Navigate through the mysterious maze.
+- Explore different maze sections.
+- Use Ghost Vision strategically.
+- Overcome environmental challenges.
+- Complete levels and progress through the adventure.
+- Achieve the best possible gameplay score.
