@@ -158,3 +158,12 @@ Enjoy exploring the mysterious maze!
 - Atmospheric visual effects.
 - Player progression and scoring system.
 - Keyboard and mobile-friendly controls.
+
+🗺️ Development Roadmap
+
+- Improve maze exploration mechanics.
+- Enhance ghost vision effects.
+- Introduce new maze environments.
+- Refine gameplay animations.
+- Improve mobile responsiveness.
+- Continue optimizing the player experience.
