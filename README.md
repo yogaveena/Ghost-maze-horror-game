@@ -94,3 +94,12 @@ Explore the maze carefully and use Ghost Vision to navigate!
 - Suspenseful exploration experience.
 - Immersive horror-inspired visual design.
 - Interactive maze exploration.
+
+🧭 Maze Exploration
+
+- Explore challenging maze pathways.
+- Navigate through mysterious environments.
+- Discover different routes.
+- Avoid obstacles during exploration.
+- Improve navigation skills through gameplay.
+- Experience progressive maze challenges.
