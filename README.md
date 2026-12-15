@@ -167,3 +167,25 @@ Enjoy exploring the mysterious maze!
 - Refine gameplay animations.
 - Improve mobile responsiveness.
 - Continue optimizing the player experience.
+
+🏁 Project Completion
+
+Ghost Maze is a horror-themed maze exploration game developed using web technologies.
+
+Project Highlights
+
+- Creative horror-inspired game concept.
+- Interactive maze exploration.
+- Special Ghost Vision mechanic.
+- Keyboard and mobile controls.
+- Engaging gameplay experience.
+
+Technologies
+
+- HTML
+- CSS
+- JavaScript
+
+Thank you for exploring Ghost Maze!
+
+Enter the maze, embrace the mystery, and find your way out. 👻
